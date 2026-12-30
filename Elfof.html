@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليكي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 16px;min-height:100vh;background:#1c0710;color:#f8e4e0;font-family:Tahoma,Arial,sans-serif;text-align:center}
+h1{margin:0 0 6px;font-size:28px}
+p{margin:0 0 24px;color:#cf9a9c}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:480px;margin:auto}
+#grid button{aspect-ratio:1;border:1px solid #8c3049;border-radius:14px;background:#5a1128;color:#ffd9a8;font-size:28px;cursor:pointer}
+#grid button.open{background:#2e0c18;color:#9c6670}
+dialog{width:min(88vw,400px);border:1px solid #b8475f;border-radius:18px;padding:32px 22px;background:#3a0c1c;color:#fff;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+#msg{font-size:22px;line-height:1.8;color:#fff}
+#close{border:0;border-radius:10px;padding:10px 28px;background:#ffd9a8;color:#3a0c1c;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<p>افتحي ي شرموطه ي متناكه </p>
+<div id="grid"></div>
+<dialog id="box"><p id="msg"></p><button id="close">اقفلي</button></dialog>
+
+<script>
+const NAME = "شرموطه سمعه المتناكه";
+const messages = [
+  "كسك واحشني أوي، بجد مش عارف أركز",
+  "النهارده من غير أندر و برا ، ومتقوليش لحد غيري",
+  "أول ما أشوفك هنزل ألحسك قبل ما نقول إزيك",
+  "عايز  ألاقيكي كسك سايح و مبلولة عشان انيكك ي شرموطتي",
+  "هلحس كسك لحد ما تشديني من شعري",
+  "تعالي اركبي زبي ووريني شطارتك",
+  "هدخله بالراحة لحد ما تقوليلي نيكني بقى",
+  "نفسي في بقك على زبي وإنتي بصالي",
+  "هلفك وأنيكك من ورا وإيدي في شعرك",
+  "الليلة إنتي شرموطتي، واللي أقوله يتسمع",
+  "كسك مرة على لساني ومرة على زبي، ",
+  "قوليلي أوسخ حاجة نفسك فيها، وهعملها",
+"نفسي العب ف كسك ب لساني لحد م تجبيهم ف بوقي ",
+"فاكره اليوم الي لحسلتلك كسك و جبتهم ف بقك زي الشرموطه ",
+"حنيكك وانا حاطط ايد ف طيزك و ايد ع بزازك لحد م تبقي بتترعشي جامد",
+"ي شرموطه سمعه ي ام كسك زي العسل",
+"ي متناكه ي ام بزاز ملبن ",
+"كسك عايز زبي يفتحه جامد وانتي بتقولي اههه "
+];
+
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem("opened")) || []; } catch (e) {}
+
+const grid = document.getElementById("grid");
+const box = document.getElementById("box");
+document.getElementById("title").textContent = "ليكي يا " + NAME;
+
+messages.forEach((text, i) => {
+  const b = document.createElement("button");
+  b.textContent = i + 1;
+  if (opened.includes(i)) b.className = "open";
+  b.onclick = () => {
+    document.getElementById("msg").textContent = text;
+    box.showModal();
+    b.className = "open";
+    if (!opened.includes(i)) opened.push(i);
+    try { localStorage.setItem("opened", JSON.stringify(opened)); } catch (e) {}
+  };
+  grid.appendChild(b);
+});
+document.getElementById("close").onclick = () => box.close();
+</script>
+</body>
+</html>
